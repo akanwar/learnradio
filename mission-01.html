@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 rx=%2718%27 fill=%27%23f3ecdd%27/><rect x=%276%27 y=%276%27 width=%2788%27 height=%2788%27 rx=%2713%27 fill=%27none%27 stroke=%27%239a2d22%27 stroke-width=%276%27/><text x=%2750%27 y=%2771%27 font-size=%2756%27 text-anchor=%27middle%27 fill=%27%239a2d22%27 font-family=%27monospace%27 font-weight=%27bold%27>S</text></svg>">
 <title>Mission 01: The Secret Life of Letters — Operation: Signals &amp; Secrets</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,13 +43,114 @@
         <ul class="list check"><li>You cracked the intercept by hand</li><li>The Python cracker runs</li><li>You can explain the one-time pad&rsquo;s catch</li></ul></div>
     </div>
     <div class="note"><b>Handler note:</b> Resist giving the shift away. The struggle <em>is</em> the lesson &mdash; the reveal is on the Kit for emergencies only.</div>
+
+    <h3>Try it now: the cipher wheel</h3>
+    <p style="font-size:14.5px;color:var(--muted);margin-top:2px;">Outer ring is the real letter; inner ring is what you write down. Turn the wheel, then type a message.</p>
+    <div class="wheel-widget">
+      <div class="wheel-col">
+        <svg id="wheel" viewBox="-110 -110 220 220" aria-label="Interactive Caesar cipher wheel"></svg>
+        <div class="wheel-ctrl">
+          <button type="button" id="shift-down" aria-label="Decrease shift">&minus;</button>
+          <span id="shift-label">Shift 3</span>
+          <button type="button" id="shift-up" aria-label="Increase shift">+</button>
+        </div>
+      </div>
+      <div class="wheel-io">
+        <label for="plain">Your message</label>
+        <textarea id="plain" rows="3" spellcheck="false" placeholder="MEET AT THE OAK TREE"></textarea>
+        <label for="cipher">In cipher</label>
+        <textarea id="cipher" rows="3" spellcheck="false" readonly></textarea>
+      </div>
+    </div>
+    <style>
+      .wheel-widget{display:grid; grid-template-columns:240px 1fr; gap:8px 26px; align-items:center; margin-top:10px;}
+      .wheel-col{text-align:center;}
+      #wheel{width:240px; height:240px;}
+      #wheel text{font-family:'Space Mono',monospace; font-size:11px; fill:var(--ink);}
+      #wheel .inner-ring text{fill:var(--accent); font-weight:700;}
+      #wheel circle{fill:none; stroke:var(--rule); stroke-width:1;}
+      #wheel .pointer{fill:var(--stamp);}
+      .wheel-ctrl{display:flex; align-items:center; justify-content:center; gap:12px; margin-top:4px;
+        font-family:'Space Mono',monospace; font-size:13px;}
+      .wheel-ctrl button{font-family:'Space Mono',monospace; font-size:16px; font-weight:700; width:32px; height:32px;
+        border:1px solid var(--rule); border-radius:50%; background:#fffdf6; color:var(--accent); cursor:pointer;}
+      .wheel-ctrl button:hover{background:#f0e7d2;}
+      .wheel-io label{display:block; font-family:'Space Mono',monospace; font-size:10.5px; letter-spacing:.14em;
+        text-transform:uppercase; color:var(--muted); margin:10px 0 4px;}
+      .wheel-io textarea{width:100%; border:1px solid var(--rule); border-radius:5px; background:#fffdf6;
+        font-family:'Space Mono',monospace; font-size:14px; padding:8px 10px; color:var(--ink); resize:vertical;}
+      .wheel-io textarea[readonly]{background:#f6efdd; color:var(--accent); font-weight:700;}
+      @media (max-width:640px){ .wheel-widget{grid-template-columns:1fr;} }
+      @media print{ .wheel-widget, .wheel-ctrl{display:none;} }
+    </style>
+    <script>
+    (function(){
+      var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      var shift = 3;
+      var svg = document.getElementById('wheel');
+      var NS = 'http://www.w3.org/2000/svg';
+
+      function ring(radius, cls){
+        var g = document.createElementNS(NS, 'g');
+        g.setAttribute('class', cls);
+        for (var i = 0; i < 26; i++){
+          var a = (i / 26) * 2 * Math.PI - Math.PI / 2;
+          var t = document.createElementNS(NS, 'text');
+          t.setAttribute('x', (radius * Math.cos(a)).toFixed(1));
+          t.setAttribute('y', (radius * Math.sin(a) + 4).toFixed(1));
+          t.setAttribute('text-anchor', 'middle');
+          t.textContent = A[i];
+          g.appendChild(t);
+        }
+        return g;
+      }
+      function circle(r){
+        var c = document.createElementNS(NS, 'circle');
+        c.setAttribute('r', r);
+        return c;
+      }
+      svg.appendChild(circle(88));
+      svg.appendChild(circle(60));
+      svg.appendChild(ring(98, 'outer-ring'));
+      var inner = ring(72, 'inner-ring');
+      svg.appendChild(inner);
+      var pointer = document.createElementNS(NS, 'path');
+      pointer.setAttribute('class', 'pointer');
+      pointer.setAttribute('d', 'M 0 -110 L -5 -101 L 5 -101 Z');
+      svg.appendChild(pointer);
+
+      var plain = document.getElementById('plain');
+      var cipher = document.getElementById('cipher');
+      var label = document.getElementById('shift-label');
+
+      function encode(s){
+        return s.toUpperCase().replace(/[A-Z]/g, function(ch){
+          return A[(A.indexOf(ch) + shift) % 26];
+        });
+      }
+      function render(){
+        inner.setAttribute('transform', 'rotate(' + (-shift * (360 / 26)) + ')');
+        inner.querySelectorAll('text').forEach(function(t, i){
+          var a = (i / 26) * 2 * Math.PI - Math.PI / 2;
+          t.setAttribute('transform', 'rotate(' + (shift * (360 / 26)) + ' ' +
+            (72 * Math.cos(a)).toFixed(1) + ' ' + (72 * Math.sin(a)).toFixed(1) + ')');
+        });
+        label.textContent = 'Shift ' + shift;
+        cipher.value = encode(plain.value || plain.placeholder);
+      }
+      document.getElementById('shift-up').addEventListener('click', function(){ shift = (shift + 1) % 26; render(); });
+      document.getElementById('shift-down').addEventListener('click', function(){ shift = (shift + 25) % 26; render(); });
+      plain.addEventListener('input', render);
+      render();
+    })();
+    </script>
   </div>
 
   <!-- MISSION 02 -->
 </div>
-<div style="max-width:840px;margin:0 auto;padding:0 24px 56px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.06em;">
-  <a href="index.html" style="color:#0f6e56;text-decoration:none;border:1px solid #bcae8e;border-radius:5px;padding:9px 14px;background:#fbf7ec;display:inline-block;">&#9204; Back to Mission HQ</a>
-  <a href="mission-00.html" style="color:#0f6e56;text-decoration:none;margin-left:10px;">&larr; 00 · First Light</a><a href="mission-02.html" style="color:#0f6e56;text-decoration:none;margin-left:10px;">02 · See the Invisible &rarr;</a>
+<div class="foot-nav">
+  <a href="index.html" class="home">&#9204; Back to Mission HQ</a>
+  <a href="mission-00.html" class="adj">&larr; 00 · First Light</a><a href="mission-02.html" class="adj">02 · See the Invisible &rarr;</a>
 </div>
 </body>
 </html>

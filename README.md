@@ -37,11 +37,14 @@ PUBLISHING TO GITHUB PAGES (free, ~10 minutes, one-time setup)
 GOOD TO KNOW
 --------------------------------------------------------------------------------
 
-- The .html pages open in the browser. The two special files DOWNLOAD instead of
-  opening — that's on purpose:
-    * mission-01-caesar-cracker.ipynb  → open it in Google Colab (colab.research.google.com)
-    * mission-04-field-messenger.ino   → open it in the Arduino IDE
-  The home page labels both so it's not a surprise.
+- The two code files are linked from the home page so they open in the right
+  viewer automatically:
+    * mission-01-caesar-cracker.ipynb  → opens directly in Google Colab
+    * mission-04-field-messenger.ino   → opens on GitHub with syntax highlighting
+      (from there, copy it into the Arduino IDE)
+
+- The home page has a "mark mission complete" circle on each mission card. Progress
+  is saved in the browser (per device), so Auggie can stamp missions done as he goes.
 
 - To PRINT any sheet nicely (cipher wheel, briefs, primer), open it in the browser
   and use the browser's Print command. Set scale to 100% (not "fit to page") so the
@@ -56,7 +59,11 @@ WHAT'S IN HERE
 
   index.html ........................ Mission HQ (the home page — start here)
   dossier.html ...................... The summer master plan + mind map
-  briefs.html ....................... All seven mission briefs, one per page
+  brief.css ......................... Shared styles for all mission briefs
+  mission-00.html ... mission-05.html, mission-S.html
+                                      The seven mission briefs, one page each
+                                      (01 has an interactive cipher wheel,
+                                       02 has a tap-to-send Morse key)
   mission-01-kit.html ............... Mission 01 printable Codebreaker's Kit
   mission-01-caesar-cracker.ipynb ... Mission 01 Python notebook (for Colab)
   mission-02-field-pack.html ........ Mission 02 SDR + Morse + range log

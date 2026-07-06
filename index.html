@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 rx=%2718%27 fill=%27%23f3ecdd%27/><rect x=%276%27 y=%276%27 width=%2788%27 height=%2788%27 rx=%2713%27 fill=%27none%27 stroke=%27%239a2d22%27 stroke-width=%276%27/><text x=%2750%27 y=%2771%27 font-size=%2756%27 text-anchor=%27middle%27 fill=%27%239a2d22%27 font-family=%27monospace%27 font-weight=%27bold%27>S</text></svg>">
 <title>Operation: Signals &amp; Secrets — Mission HQ</title>
+<meta name="description" content="A 12-week summer of radio, codes, and Claude Shannon: crack ciphers, see the radio spectrum, earn a ham license, and build LoRa radios.">
+<meta property="og:title" content="Operation: Signals &amp; Secrets — Mission HQ">
+<meta property="og:description" content="A 12-week summer of radio, codes, and Claude Shannon: crack ciphers, see the radio spectrum, earn a ham license, and build LoRa radios.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Spectral:ital,wght@0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -57,10 +62,37 @@
 
   .note{font-size:13.5px; color:var(--muted); font-style:italic; margin-top:8px;}
 
+  /* sub-links nested under a mission card */
+  .minis{margin:-6px 0 16px 76px; display:flex; flex-direction:column; gap:6px;}
+  .minis .mini{display:flex; align-items:center; gap:10px; font-size:14px; text-decoration:none; color:inherit;
+    border:1px solid var(--rule); border-left:3px solid var(--accent,#0f6e56); border-radius:6px;
+    background:#fffdf6; padding:7px 14px; transition:background .12s;}
+  .minis .mini:hover{background:#fbf3df;}
+  .minis .mini .mgo{margin-left:auto; font-family:'Space Mono',monospace; color:var(--accent,#0f6e56);}
+
+  /* mission-complete stamps */
+  .card[data-m]{position:relative;}
+  .card .done-btn{align-self:center; flex:0 0 auto; margin-left:4px; width:28px; height:28px;
+    border:1.5px solid var(--rule); border-radius:50%; background:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; color:transparent;
+    font-family:'Space Mono',monospace; font-size:14px; line-height:1; padding:0; transition:border-color .12s;}
+  .card .done-btn:hover{border-color:var(--stamp); color:var(--stamp);}
+  .card.is-done .done-btn{background:var(--stamp); border-color:var(--stamp); color:#fbf7ec;}
+  .card.is-done .body{opacity:.5;}
+  .card.is-done::after{content:"MISSION COMPLETE"; position:absolute; right:96px; top:50%;
+    transform:translateY(-50%) rotate(-5deg); border:2px solid var(--stamp); color:var(--stamp);
+    font-family:'Space Mono',monospace; font-weight:700; font-size:10.5px; letter-spacing:.14em;
+    padding:4px 9px; border-radius:3px; opacity:.85; pointer-events:none; background:rgba(251,247,236,.85);}
+
+  .progress{font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--muted); margin:-14px 0 22px;}
+  .progress b{color:var(--stamp);}
+
   .foot{margin-top:44px; padding-top:16px; border-top:1.5px solid var(--rule); font-family:'Space Mono',monospace;
     font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); text-align:center;}
 
-  @media (max-width:620px){ h1{font-size:36px} .card .badge{flex-basis:60px} }
+  @media (max-width:620px){ h1{font-size:36px} .card .badge{flex-basis:60px}
+    .minis{margin-left:0} .card.is-done::after{display:none} }
 </style>
 </head>
 <body>
@@ -74,6 +106,7 @@
 
   <h1>Operation:<br>Signals &amp; Secrets</h1>
   <div class="sub">Mission Headquarters &middot; Agent Auggie</div>
+  <div class="progress" id="progress" hidden></div>
 
   <p class="lead">Welcome to HQ, Agent. Everything you need for the summer lives here. Every mission asks one question in a different costume: <span class="big">how do you turn a message into a signal, push it across distance, keep yours secret, and break someone else&rsquo;s?</span></p>
 
@@ -88,57 +121,63 @@
 
   <h2>The missions, in order</h2>
 
-  <a class="card c-recon" href="mission-00.html">
+  <a class="card c-recon" href="mission-00.html" data-m="00">
     <div class="badge"><div class="n">00</div><div class="k">Recon</div></div>
-    <div class="body"><p class="t">First Light</p><p class="d">Meet Claude Shannon &amp; Theseus at the MIT Museum. Sets up the whole summer.</p></div>
+    <div class="body"><p class="t">First Light <span class="filetag">Wks 1&ndash;2</span></p><p class="d">Meet Claude Shannon &amp; Theseus at the MIT Museum. Sets up the whole summer.</p></div>
+    <button class="done-btn" type="button" title="Mark mission complete" aria-label="Mark mission 00 complete">&#10003;</button>
     <div class="go">&rarr;</div>
   </a>
 
-  <a class="card c-cipher" href="mission-01-kit.html">
+  <a class="card c-cipher" href="mission-01.html" data-m="01">
     <div class="badge"><div class="n">01</div><div class="k">Cipher</div></div>
-    <div class="body"><p class="t">The Secret Life of Letters <span class="filetag">Print me</span></p><p class="d">Build the cipher wheel, crack the intercept by hand, then teach a computer to do it.</p></div>
+    <div class="body"><p class="t">The Secret Life of Letters <span class="filetag">Wks 1&ndash;2</span></p><p class="d">Build the cipher wheel, crack the intercept by hand, then teach a computer to do it.</p></div>
+    <button class="done-btn" type="button" title="Mark mission complete" aria-label="Mark mission 01 complete">&#10003;</button>
     <div class="go">&rarr;</div>
   </a>
+  <div class="minis c-cipher">
+    <a class="mini" href="mission-01-kit.html">Codebreaker&rsquo;s Kit &mdash; cipher wheel + intercepts <span class="filetag">Print me</span><span class="mgo">&rarr;</span></a>
+    <a class="mini" href="https://colab.research.google.com/github/akanwar/learnradio/blob/main/mission-01-caesar-cracker.ipynb" target="_blank" rel="noopener">The Codebreaker&rsquo;s Computer &mdash; Python cracker <span class="filetag">Colab notebook</span><span class="mgo">&#8599;</span></a>
+  </div>
 
-  <a class="card c-cipher" href="https://colab.research.google.com/github/akanwar/learnradio/blob/main/mission-01-caesar-cracker.ipynb" target="_blank" rel="noopener">
-    <div class="badge"><div class="n">01</div><div class="k">Code</div></div>
-    <div class="body"><p class="t">The Codebreaker&rsquo;s Computer <span class="filetag">Colab notebook</span></p><p class="d">Open in Google Colab. The Python that cracks the code in a blink.</p></div>
-    <div class="go">&rarr;</div>
-  </a>
-
-  <a class="card c-signal" href="mission-02-field-pack.html">
+  <a class="card c-signal" href="mission-02.html" data-m="02">
     <div class="badge"><div class="n">02</div><div class="k">Signal</div></div>
-    <div class="body"><p class="t">See the Invisible <span class="filetag">Print me</span></p><p class="d">RTL-SDR quick-start, a Morse card, and the range-test log for later.</p></div>
+    <div class="body"><p class="t">See the Invisible <span class="filetag">Wks 3&ndash;4</span></p><p class="d">Send Morse down a wire, then watch the whole radio spectrum on an RTL-SDR.</p></div>
+    <button class="done-btn" type="button" title="Mark mission complete" aria-label="Mark mission 02 complete">&#10003;</button>
     <div class="go">&rarr;</div>
   </a>
+  <div class="minis c-signal">
+    <a class="mini" href="mission-02-field-pack.html">Field Pack &mdash; SDR quick-start, Morse card, range log <span class="filetag">Print me</span><span class="mgo">&rarr;</span></a>
+    <a class="mini" href="radio-primer.html">The Radio Primer &mdash; waves, frequency &amp; antennas, with the math <span class="mgo">&rarr;</span></a>
+  </div>
 
-  <a class="card c-signal" href="radio-primer.html">
-    <div class="badge"><div class="n">02</div><div class="k">Primer</div></div>
-    <div class="body"><p class="t">The Radio Primer</p><p class="d">How waves, frequency, and antennas really work &mdash; with the math and pictures.</p></div>
-    <div class="go">&rarr;</div>
-  </a>
-
-  <a class="card c-onair" href="mission-03.html">
+  <a class="card c-onair" href="mission-03.html" data-m="03">
     <div class="badge"><div class="n">03</div><div class="k">On Air</div></div>
-    <div class="body"><p class="t">Earn Your Callsign</p><p class="d">Study for and pass the Technician ham license. (Brief inside the packet.)</p></div>
+    <div class="body"><p class="t">Earn Your Callsign <span class="filetag">Wks 4&ndash;8</span></p><p class="d">Study for and pass the Technician ham exam &mdash; a real FCC callsign of your own.</p></div>
+    <button class="done-btn" type="button" title="Mark mission complete" aria-label="Mark mission 03 complete">&#10003;</button>
     <div class="go">&rarr;</div>
   </a>
 
-  <a class="card c-build" href="https://github.com/akanwar/learnradio/blob/main/mission-04-field-messenger.ino" target="_blank" rel="noopener">
+  <a class="card c-build" href="mission-04.html" data-m="04">
     <div class="badge"><div class="n">04</div><div class="k">Build</div></div>
-    <div class="body"><p class="t">Build the Communicator <span class="filetag">Arduino .ino</span></p><p class="d">The code for your two LoRa radios. Flash it to both boards.</p></div>
+    <div class="body"><p class="t">Build the Communicator <span class="filetag">Wks 7&ndash;9</span></p><p class="d">Two LoRa boards become long-range radios &mdash; and prove Shannon&rsquo;s limit with your own data.</p></div>
+    <button class="done-btn" type="button" title="Mark mission complete" aria-label="Mark mission 04 complete">&#10003;</button>
     <div class="go">&rarr;</div>
   </a>
+  <div class="minis c-build">
+    <a class="mini" href="https://github.com/akanwar/learnradio/blob/main/mission-04-field-messenger.ino" target="_blank" rel="noopener">Field Messenger code &mdash; flash it to both boards <span class="filetag">Arduino .ino</span><span class="mgo">&#8599;</span></a>
+  </div>
 
-  <a class="card c-field" href="mission-05.html">
+  <a class="card c-field" href="mission-05.html" data-m="05">
     <div class="badge"><div class="n">05</div><div class="k">Field Op</div></div>
-    <div class="body"><p class="t">The Field Operation</p><p class="d">The capstone &mdash; every skill at once. (Brief inside the packet.)</p></div>
+    <div class="body"><p class="t">The Field Operation <span class="filetag">Wks 10&ndash;12</span></p><p class="d">The capstone &mdash; encrypt, transmit, log, and decode across real distance, every skill at once.</p></div>
+    <button class="done-btn" type="button" title="Mark mission complete" aria-label="Mark mission 05 complete">&#10003;</button>
     <div class="go">&rarr;</div>
   </a>
 
-  <a class="card c-side" href="mission-S.html">
+  <a class="card c-side" href="mission-S.html" data-m="S">
     <div class="badge"><div class="n">S</div><div class="k">Side Quest</div></div>
-    <div class="body"><p class="t">The Useless Box</p><p class="d">Build a gloriously pointless machine, in the spirit of Shannon.</p></div>
+    <div class="body"><p class="t">The Useless Box <span class="filetag">Anytime</span></p><p class="d">Build a gloriously pointless machine, in the spirit of Shannon.</p></div>
+    <button class="done-btn" type="button" title="Mark mission complete" aria-label="Mark side quest complete">&#10003;</button>
     <div class="go">&rarr;</div>
   </a>
 
@@ -185,5 +224,43 @@
 
 </div>
 </div>
+<script>
+(function(){
+  var KEY = 'sns-missions-complete';
+  var done;
+  try { done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); }
+  catch (e) { done = new Set(); }
+
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card[data-m]'));
+  var progress = document.getElementById('progress');
+
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(Array.from(done))); } catch (e) {}
+  }
+  function render(){
+    cards.forEach(function(card){
+      card.classList.toggle('is-done', done.has(card.dataset.m));
+    });
+    var n = cards.filter(function(c){ return done.has(c.dataset.m); }).length;
+    progress.hidden = n === 0;
+    progress.innerHTML = '<b>' + n + '</b> of ' + cards.length + ' missions complete' +
+      (n === cards.length ? ' &middot; operation accomplished, Agent' : '');
+  }
+
+  cards.forEach(function(card){
+    var btn = card.querySelector('.done-btn');
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      var m = card.dataset.m;
+      if (done.has(m)) done.delete(m); else done.add(m);
+      save();
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
 </body>
 </html>

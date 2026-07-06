@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 rx=%2718%27 fill=%27%23f3ecdd%27/><rect x=%276%27 y=%276%27 width=%2788%27 height=%2788%27 rx=%2713%27 fill=%27none%27 stroke=%27%239a2d22%27 stroke-width=%276%27/><text x=%2750%27 y=%2771%27 font-size=%2756%27 text-anchor=%27middle%27 fill=%27%239a2d22%27 font-family=%27monospace%27 font-weight=%27bold%27>S</text></svg>">
 <title>Mission 02: See the Invisible — Operation: Signals &amp; Secrets</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,13 +43,101 @@
         <ul class="list check"><li>You sent your name in Morse</li><li>You found a live signal on the SDR</li><li>You can point to signal vs. noise</li></ul></div>
     </div>
     <div class="note"><b>Safety:</b> Battery circuits only &mdash; nothing that plugs into a wall. The SDR only <em>listens</em>; it never transmits, so it&rsquo;s legal for an unlicensed agent. Transmitting comes after Mission 03.</div>
+
+    <h3>Try it now: the Morse key</h3>
+    <p style="font-size:14.5px;color:var(--muted);margin-top:2px;">Hold the key (or the spacebar): a quick tap is a <b>dot</b>, a long press is a <b>dash</b>. Pause and HQ decodes the letter. Try your name: A is &middot;&mdash;, U is &middot;&middot;&mdash;, G is &mdash;&mdash;&middot;</p>
+    <div class="morse-widget">
+      <button type="button" id="morse-key">TAP<br>&#9678;</button>
+      <div class="morse-out">
+        <div class="morse-row"><span class="morse-lbl">Signal</span><span id="morse-buf">&nbsp;</span></div>
+        <div class="morse-row"><span class="morse-lbl">Decoded</span><span id="morse-txt">&nbsp;</span></div>
+        <button type="button" id="morse-clear">clear</button>
+      </div>
+    </div>
+    <style>
+      .morse-widget{display:flex; gap:24px; align-items:center; margin-top:12px;}
+      #morse-key{flex:0 0 auto; width:110px; height:110px; border-radius:50%; border:3px solid var(--accent);
+        background:#fffdf6; color:var(--accent); font-family:'Space Mono',monospace; font-weight:700;
+        font-size:15px; line-height:1.5; cursor:pointer; user-select:none; -webkit-user-select:none;
+        touch-action:none; transition:transform .05s, background .05s;}
+      #morse-key.down{transform:scale(.93); background:var(--accent); color:#fbf7ec;}
+      .morse-out{flex:1; min-width:0;}
+      .morse-row{display:flex; gap:12px; align-items:baseline; border-bottom:.5px dotted var(--rule); padding:6px 0;}
+      .morse-lbl{font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+        color:var(--muted); flex:0 0 64px;}
+      #morse-buf{font-family:'Space Mono',monospace; font-size:20px; color:var(--stamp); letter-spacing:.1em; min-height:1em;}
+      #morse-txt{font-family:'Space Mono',monospace; font-size:20px; font-weight:700; letter-spacing:.14em;
+        word-break:break-all; min-height:1em;}
+      #morse-clear{margin-top:8px; font-family:'Space Mono',monospace; font-size:10.5px; letter-spacing:.12em;
+        text-transform:uppercase; border:1px solid var(--rule); border-radius:4px; background:#fffdf6;
+        color:var(--muted); padding:3px 10px; cursor:pointer;}
+      @media (max-width:560px){ .morse-widget{flex-direction:column;} .morse-out{width:100%;} }
+      @media print{ .morse-widget{display:none;} }
+    </style>
+    <script>
+    (function(){
+      var CODE = {'.-':'A','-...':'B','-.-.':'C','-..':'D','.':'E','..-.':'F','--.':'G','....':'H','..':'I',
+        '.---':'J','-.-':'K','.-..':'L','--':'M','-.':'N','---':'O','.--.':'P','--.-':'Q','.-.':'R','...':'S',
+        '-':'T','..-':'U','...-':'V','.--':'W','-..-':'X','-.--':'Y','--..':'Z','-----':'0','.----':'1',
+        '..---':'2','...--':'3','....-':'4','.....':'5','-....':'6','--...':'7','---..':'8','----.':'9'};
+      var DASH_MS = 200, GAP_MS = 700;
+      var key = document.getElementById('morse-key');
+      var bufEl = document.getElementById('morse-buf');
+      var txtEl = document.getElementById('morse-txt');
+      var buf = '', downAt = 0, gapTimer = null, isDown = false;
+      var audio = null, osc = null;
+      txtEl.textContent = '';
+
+      function tone(on){
+        try {
+          if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+          if (on){
+            osc = audio.createOscillator();
+            osc.frequency.value = 600;
+            osc.connect(audio.destination);
+            osc.start();
+          } else if (osc){ osc.stop(); osc.disconnect(); osc = null; }
+        } catch (e) {}
+      }
+      function press(){
+        if (isDown) return;
+        isDown = true;
+        downAt = Date.now();
+        clearTimeout(gapTimer);
+        key.classList.add('down');
+        tone(true);
+      }
+      function release(){
+        if (!isDown) return;
+        isDown = false;
+        key.classList.remove('down');
+        tone(false);
+        buf += (Date.now() - downAt < DASH_MS) ? '.' : '-';
+        bufEl.textContent = buf.replace(/\./g, '·').replace(/-/g, '—');
+        gapTimer = setTimeout(function(){
+          txtEl.textContent += CODE[buf] || '?';
+          buf = '';
+          bufEl.innerHTML = '&nbsp;';
+        }, GAP_MS);
+      }
+      key.addEventListener('pointerdown', function(e){ e.preventDefault(); press(); });
+      window.addEventListener('pointerup', release);
+      window.addEventListener('keydown', function(e){
+        if (e.code === 'Space' && e.target === document.body){ e.preventDefault(); press(); }
+      });
+      window.addEventListener('keyup', function(e){ if (e.code === 'Space') release(); });
+      document.getElementById('morse-clear').addEventListener('click', function(){
+        buf = ''; bufEl.innerHTML = '&nbsp;'; txtEl.textContent = '';
+      });
+    })();
+    </script>
   </div>
 
   <!-- MISSION 03 -->
 </div>
-<div style="max-width:840px;margin:0 auto;padding:0 24px 56px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.06em;">
-  <a href="index.html" style="color:#0f6e56;text-decoration:none;border:1px solid #bcae8e;border-radius:5px;padding:9px 14px;background:#fbf7ec;display:inline-block;">&#9204; Back to Mission HQ</a>
-  <a href="mission-01.html" style="color:#0f6e56;text-decoration:none;margin-left:10px;">&larr; 01 · The Secret Life of Letters</a><a href="mission-03.html" style="color:#0f6e56;text-decoration:none;margin-left:10px;">03 · Earn Your Callsign &rarr;</a>
+<div class="foot-nav">
+  <a href="index.html" class="home">&#9204; Back to Mission HQ</a>
+  <a href="mission-01.html" class="adj">&larr; 01 · The Secret Life of Letters</a><a href="mission-03.html" class="adj">03 · Earn Your Callsign &rarr;</a>
 </div>
 </body>
 </html>
