@@ -1,11 +1,11 @@
 # Operation: Signals & Secrets — the website
 
-This folder is a complete, self-contained website for Auggie's summer. Every page
+This folder is a complete, self-contained website for a summer of missions. Every page
 links to the others, with a "Mission HQ" button at the top of each one. `index.html`
 is the home page.
 
 You can open `index.html` on your own computer right now (double-click it) to try it
-out. To get a real web address Auggie can visit from any device, follow the steps below.
+out. To get a real web address the agent can visit from any device, follow the steps below.
 
 --------------------------------------------------------------------------------
 PUBLISHING TO GITHUB PAGES (free, ~10 minutes, one-time setup)
@@ -31,7 +31,7 @@ PUBLISHING TO GITHUB PAGES (free, ~10 minutes, one-time setup)
 
 5. Wait about 1–2 minutes, then refresh the Pages settings screen. It will show:
        Your site is live at  https://YOUR-USERNAME.github.io/signals-and-secrets/
-   That link is the home page. Bookmark it on Auggie's device.
+   That link is the home page. Bookmark it on the agent's device.
 
 --------------------------------------------------------------------------------
 GOOD TO KNOW
@@ -44,7 +44,7 @@ GOOD TO KNOW
       (from there, copy it into the Arduino IDE)
 
 - The home page has a "mark mission complete" circle on each mission card. Progress
-  is saved in the browser (per device), so Auggie can stamp missions done as he goes.
+  is saved in the browser (per device), so the agent can stamp missions done along the way.
 
 - To PRINT any sheet nicely (cipher wheel, briefs, primer), open it in the browser
   and use the browser's Print command. Set scale to 100% (not "fit to page") so the
