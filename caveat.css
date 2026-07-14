@@ -1,0 +1,10 @@
+/* Shared accuracy-note block, shown above the footer of every page */
+.caveat{border:1.5px dashed #bcae8e; border-radius:6px; background:#fbf7ec; color:#6a6151;
+  font-family:'Spectral',Georgia,serif; font-size:13.5px; line-height:1.55;
+  padding:13px 17px; margin:30px 0 14px;}
+.caveat b{display:block; font-family:'Space Mono',monospace; font-size:10.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:#9a2d22; margin-bottom:4px;}
+.caveat a{color:#0f6e56; text-decoration:none; border-bottom:1px dotted #0f6e56;}
+.caveat.standalone{max-width:792px; margin:0 auto 44px;}
+@media (max-width:880px){ .caveat.standalone{margin-left:24px; margin-right:24px;} }
+@media print{ .caveat{border-style:solid; break-inside:avoid;} }
