@@ -23,8 +23,11 @@
     <div class="codename">Codename: Field Op &middot; The capstone</div>
     <div class="objective"><b>Objective</b>Run one real operation that uses every skill of the summer at once.</div>
 
+    <div class="checkpoint"><b>Checkpoint &mdash; from your last mission.</b> Answer from memory before you begin: 1) What happens to range and to speed when you raise the spreading factor? 2) What must be attached before you power a board that transmits? 3) An RSSI of &minus;60 dBm and one of &minus;110 dBm &mdash; which is the stronger signal?
+      <details><summary>Check your answers</summary><p>1) Range goes up, speed goes down &mdash; that&rsquo;s the Shannon trade. 2) The antenna. 3) &minus;60 dBm; closer to zero is stronger.</p></details></div>
+
     <h3>Briefing</h3>
-    <p>This is the mission you&rsquo;ll remember. A secret message, encrypted two ways, transmitted across real distance on a radio you built, logged, decoded, and confirmed &mdash; with a fragment passed by Morse over the ham radios for good measure. Codes, signals, hardware, and history, all firing together. Plan it like the operation it is.</p>
+    <p>This is the mission you&rsquo;ll remember. A secret message, encrypted two ways, transmitted across real distance on a radio you built, logged, decoded, and confirmed &mdash; with the decoded plaintext read back by Morse over the ham radios for good measure. Codes, signals, hardware, and history, all firing together. Plan it like the operation it is.</p>
 
     <h3>Field Operations</h3>
     <ol class="ops">
@@ -32,8 +35,12 @@
       <li>Send it over the LoRa link, whose channel is itself <b>AES-encrypted</b> &mdash; two eras of secrecy stacked.</li>
       <li>Deploy to two points &mdash; across a park, or two hilltops. Set spreading factor for the distance.</li>
       <li>Transmit. Log RSSI and SNR for the link (Mission 02 &amp; 04).</li>
-      <li>Decode at the far end. Pass one fragment back by Morse on the ham radios (Mission 03). Write the after-action report.</li>
+      <li>Decode at the far end. Confirm receipt on the ham radios (Mission 03): read a fragment of the <b>decoded plaintext</b> back in Morse or voice &mdash; plain language, callsign given. Write the after-action report.</li>
     </ol>
+
+    <div class="lore"><b>Spy law &mdash; know your channels.</b> Here&rsquo;s a twist worthy of the genre: on the ham bands, secrecy itself is against the law. FCC rule 97.113 forbids transmitting anything &ldquo;encoded to obscure the meaning&rdquo; on amateur frequencies &mdash; the ham bands are a glass house where everyone speaks openly and signs with a callsign (Morse is fine; it&rsquo;s a public code, not a secret one). Your LoRa boards answer to a different rulebook, Part 15, where encryption is perfectly legal. So the real tradecraft is routing: <b>ciphertext rides LoRa; ham radio carries plain language only.</b> That&rsquo;s why step 5 confirms with decoded plaintext &mdash; a proper agent knows exactly which laws apply to which channel.</div>
+
+    <div class="lore"><b>Case file: VENONA.</b> Mission 01 taught you the one-time pad is unbreakable &mdash; <i>if used once</i>. During WWII, overworked Soviet cipher clerks reused pad pages, and American codebreakers noticed. The VENONA project quietly read thousands of &ldquo;unbreakable&rdquo; Soviet messages for almost forty years, unmasking spy after spy. So guard your pad tonight like the operation depends on it: two copies, every page used once, then destroyed. Shannon&rsquo;s proof only protects the disciplined.</div>
 
     <div class="cols">
       <div class="box"><h3>Equipment</h3>

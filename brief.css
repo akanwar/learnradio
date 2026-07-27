@@ -56,6 +56,25 @@ ul.check li::before{content:"\2610"; font-size:13px; top:3px; color:var(--teal);
   border-top:.5px solid var(--rule);}
 .note b{font-style:normal; color:var(--stamp);}
 
+/* retrieval-practice box: 3 quick questions from the previous mission */
+.checkpoint{background:#fffdf6; border:.5px solid var(--rule); border-left:3px solid var(--teal); padding:11px 15px;
+  margin:16px 0; font-size:14.5px;}
+.checkpoint b{color:var(--teal);}
+.checkpoint details{margin-top:6px; font-size:13.5px; color:var(--muted);}
+.checkpoint summary{cursor:pointer; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--teal);}
+
+/* history / lore aside — same shape as the Shannon box, amber spine */
+.lore{background:#fffdf6; border:.5px solid var(--rule); border-left:3px solid var(--amber); padding:11px 15px;
+  margin:16px 0; font-size:15px;}
+.lore b{color:var(--amber); font-style:normal;}
+
+/* inline figure (diagrams drawn into a brief) */
+.fig{margin:16px 0 6px; padding:16px 10px 8px; background:#fffdf6; border:.5px solid var(--rule);}
+.fig svg{display:block; width:100%; height:auto;}
+.figcap{font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); text-align:center; margin-top:8px;}
+
 /* per-mission accents */
 .m-recon{--accent:#5f5e5a;}
 .m-cipher{--accent:#534ab7;}
@@ -76,7 +95,7 @@ ul.check li::before{content:"\2610"; font-size:13px; top:3px; color:var(--teal);
   body{background:#fff} .sheet{padding:0}
   .brief{box-shadow:none; margin:0; border-width:1px; page-break-after:always; min-height:96vh;}
   .cover{page-break-after:always;}
-  ol.ops li, .shannon, .box{break-inside:avoid;}
+  ol.ops li, .shannon, .box, .checkpoint, .lore, .fig{break-inside:avoid;}
 }
 
 /* nav */

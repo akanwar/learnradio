@@ -66,6 +66,9 @@ Free, about 10 minutes, one-time setup:
   hidden when printing.
 - To change anything later, just upload a new version of that file to the
   repo — the website updates within a minute.
+- If you fork or republish under a different repo name, also update the two
+  hardcoded links in `index.html` (the Colab notebook and the Arduino file
+  both point at `akanwar/learnradio`) so they follow your copy.
 
 ## Accuracy note
 

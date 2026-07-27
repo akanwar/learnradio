@@ -23,19 +23,24 @@
     <div class="codename">Codename: Cipher &middot; Companion sheet: Codebreaker&rsquo;s Kit</div>
     <div class="objective"><b>Objective</b>Hide a message so no one can read it &mdash; then break one that someone tried to hide from you.</div>
 
+    <div class="checkpoint"><b>Checkpoint &mdash; from your last mission.</b> Answer from memory before you begin: 1) What does a relay actually do? 2) Where is Theseus&rsquo;s memory of the maze stored? 3) When Shannon and Turing met in 1943, what could they <i>not</i> talk about &mdash; and what did they talk about instead?
+      <details><summary>Check your answers</summary><p>1) It&rsquo;s a switch flipped by electricity: a small current in a coil pulls a lever that closes a bigger circuit. 2) In the positions of its relay switches &mdash; the machine <i>is</i> its memory. 3) Their secret code work; so they talked about whether machines could think.</p></details></div>
+
     <h3>Briefing</h3>
-    <p>Long before radios, every secret came down to scrambling letters. Today you build the tool the spies used, learn the weapon the codebreakers used against it, and crack a real intercept. Then you meet the one code that can never be broken. Your printed <b>Codebreaker&rsquo;s Kit</b> is the hands-on half of this mission &mdash; keep it beside you.</p>
+    <p>Long before radios, every secret came down to scrambling letters. Today you build the tool the spies used, learn the weapon the codebreakers used against it, and crack a real intercept. Then you meet the one code that can never be broken. Your printed <b><a href="mission-01-kit.html">Codebreaker&rsquo;s Kit</a></b> is the hands-on half of this mission &mdash; keep it beside you.</p>
 
     <h3>Field Operations</h3>
     <ol class="ops">
       <li>Build the cipher wheel from the Kit. Send each other messages with a secret shift.</li>
       <li>Learn <b>frequency analysis</b>: count the letters, the most common one is probably a hidden E.</li>
-      <li>Crack the first intercept in the Kit using only the frequency trick. Report the decoded order to your Handler.</li>
-      <li>Write the <b>Python Caesar-cracker</b> together &mdash; watch a computer break in milliseconds what you just did by hand.</li>
+      <li>Crack the first intercept in the <a href="mission-01-kit.html">Kit</a> using only the frequency trick. Report the decoded order to your Handler.</li>
+      <li>Write the <b><a href="https://colab.research.google.com/github/akanwar/learnradio/blob/main/mission-01-caesar-cracker.ipynb" target="_blank" rel="noopener">Python Caesar-cracker</a></b> together (opens in Colab) &mdash; watch a computer break in milliseconds what you just did by hand.</li>
       <li>Try a <b>one-time pad</b>: a random key, as long as the message, a different shift for every letter.</li>
     </ol>
 
     <div class="shannon"><b>Shannon&rsquo;s twist.</b> Your Caesar cipher breaks because each letter always hides the same way. Shannon proved the one-time pad has <i>perfect secrecy</i> &mdash; truly unbreakable &mdash; but only if you and your partner share the exact same secret key. That key-sharing problem is the hardest part of every secret in history.</div>
+
+    <div class="lore"><b>Case file, 1587.</b> Mary, Queen of Scots ran a secret plot from her prison cell using a cipher not much stronger than the one on your wheel. England&rsquo;s spymaster intercepted every letter, and his codebreaker read them all with exactly the trick you&rsquo;re learning today &mdash; counting letters. The decoded messages were the evidence at her trial, and the cipher&rsquo;s failure cost her her head. The trick itself is far older still: a scholar named Al-Kindi wrote it down in 9th-century Baghdad, eleven hundred years before you. Tonight you learn a weapon that once decided the fate of queens.</div>
 
     <div class="cols">
       <div class="box"><h3>Equipment</h3>
