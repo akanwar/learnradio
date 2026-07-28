@@ -23,6 +23,9 @@
     <div class="codename">Codename: Build &middot; LoRa, 915 MHz</div>
     <div class="objective"><b>Objective</b>Build a pair of long-range radios from scratch and prove Shannon&rsquo;s limit with your own data.</div>
 
+    <div class="checkpoint"><b>Checkpoint &mdash; from your last mission.</b> Answer from memory before you begin: 1) What may you never do until your callsign is issued? 2) &lambda; = c &divide; f &mdash; roughly what wavelength is your 915 MHz radio, and how long should its antenna be? 3) How many questions are on the Technician exam?
+      <details><summary>Check your answers</summary><p>1) Transmit on the ham bands. 2) &lambda; &asymp; 33 cm, and a quarter-wave antenna is about 8 cm. 3) 35.</p></details></div>
+
     <h3>Briefing</h3>
     <p>Now everything converges. Two small boards &mdash; <b>Heltec WiFi LoRa 32 V3</b>, the US 915 MHz version &mdash; become a working point-to-point communicator that needs no cell signal or internet. You&rsquo;ll get the instant win first, then open the hood and start changing the radio&rsquo;s settings to watch the laws of information play out.</p>
 
@@ -30,12 +33,14 @@
     <ol class="ops">
       <li>Order two Heltec V3 boards &mdash; confirm <b>915 MHz</b>, not 868 (wrong band = nothing works).</li>
       <li>Flash both with <b>Meshtastic</b> using the web flasher. Pair each to a phone. Send your first off-grid message.</li>
-      <li>Re-flash with Arduino + RadioLib for the real lesson: a messenger you control.</li>
+      <li>Re-flash with Arduino + RadioLib for the real lesson: a messenger you control &mdash; the complete, commented <a href="https://github.com/akanwar/learnradio/blob/main/mission-04-field-messenger.ino" target="_blank" rel="noopener">Field Messenger sketch</a> is ready to flash to both boards.</li>
       <li>Change the <b>spreading factor</b> (SF7&ndash;SF12). Higher = longer range but slower. Watch the tradeoff.</li>
       <li>Range test: walk apart in steps, log signal strength (RSSI) at each distance, then graph RSSI vs. distance.</li>
     </ol>
 
     <div class="shannon"><b>Shannon&rsquo;s twist.</b> That spreading-factor dial <i>is</i> his channel-capacity theorem in your hand: trade speed for the ability to claw a readable signal out of the noise at greater range. Your RSSI-vs-distance graph is Shannon&rsquo;s law, drawn from data you collected yourself.</div>
+
+    <div class="lore"><b>Field experiment: watch your own chirp.</b> Here&rsquo;s the payoff for owning Mission 02&rsquo;s SDR: tune it to 915 MHz, start the waterfall, and have a Heltec board transmit. You&rsquo;ll see your own message cross the screen as a LoRa <b>chirp</b> &mdash; a stripe sweeping upward through the frequencies. Now change the spreading factor and send again: the chirps visibly stretch, each one lasting longer to survive deeper in the noise. Your own transmitter, your own receiver, and a radio setting you can literally see. No new hardware, and no one else in your school has done it.</div>
 
     <div class="cols">
       <div class="box"><h3>Equipment</h3>
@@ -43,7 +48,7 @@
       <div class="box"><h3>Debrief &mdash; mission complete when</h3>
         <ul class="list check"><li>A message crosses between the two boards</li><li>You have an RSSI-vs-distance graph</li><li>You can explain the SF tradeoff</li></ul></div>
     </div>
-    <div class="note"><b>Safety:</b> Always attach the antenna <em>before</em> powering a board that transmits. Handle LiPo batteries gently &mdash; no bending, crushing, or charging unattended.</div>
+    <div class="note"><b>Safety:</b> Always attach the antenna <em>before</em> powering a board that transmits. Handle LiPo batteries gently &mdash; no bending, crushing, or charging unattended. And before plugging a LiPo in, <b>check the connector polarity against the markings on the board</b> &mdash; some batteries ship with the red and black wires swapped, and reversed polarity destroys the board instantly.</div>
   </div>
 
   <!-- MISSION 05 -->

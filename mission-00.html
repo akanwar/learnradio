@@ -24,7 +24,7 @@
     <div class="objective"><b>Objective</b>Stand in front of the machine that started it all, and meet the patron of the whole summer.</div>
 
     <h3>Briefing</h3>
-    <p>Before you build anything, you need to know whose footsteps you&rsquo;re following. <b>Claude Shannon</b> figured out the mathematics of every message ever sent &mdash; he gave the world the <i>bit</i>. During WWII he met Alan Turing, the Bletchley codebreaker, and that conversation launched Shannon&rsquo;s work on secret codes. He also built playful machines, including <b>Theseus</b>, a mechanical mouse that learns a maze and remembers the way out. Its &ldquo;brain&rdquo; is just telephone relay switches. The original is on display at the MIT Museum in Cambridge, Massachusetts.</p>
+    <p>Before you build anything, you need to know whose footsteps you&rsquo;re following. <b>Claude Shannon</b> figured out the mathematics of every message ever sent &mdash; he gave the world the <i>bit</i>. In 1943 Alan Turing, the Bletchley codebreaker, visited Bell Labs and the two met over tea. Here&rsquo;s the spy part: both were doing top-secret cryptography &mdash; and neither was allowed to breathe a word of it to the other. So the two greatest codebreakers alive sat there, sworn to silence about codes, and talked about something else entirely: whether a machine could ever <i>think</i>. Shannon also built playful machines, including <b>Theseus</b>, a mechanical mouse that learns a maze and remembers the way out. Its &ldquo;brain&rdquo; is just telephone relay switches. The original is on display at the MIT Museum in Cambridge, Massachusetts.</p>
 
     <h3>Field Operations</h3>
     <ol class="ops">
@@ -34,6 +34,57 @@
       <li>Make the connection out loud: the Bombe you saw at Bletchley and this mouse are linked by one real wartime friendship.</li>
       <li>Debrief over food. Sketch how a relay works from memory.</li>
     </ol>
+
+    <h3>Know the machine: what&rsquo;s inside a relay</h3>
+    <p>Study this before you go, so you can find the real thing inside Theseus. A relay is <b>a switch flipped by electricity instead of a finger</b> &mdash; the LEGO brick of Theseus. One little circuit energizes a magnet; the magnet pulls an iron lever; the lever closes the contacts of a second, bigger circuit.</p>
+    <div class="fig">
+      <svg viewBox="0 0 660 330" role="img" aria-label="Relay diagram: a small teal circuit with a battery powers a coil electromagnet; the coil pulls an iron armature lever down so its contact closes a second navy circuit with its own battery and lamp">
+        <!-- switched (big) circuit — navy -->
+        <path d="M170,100 L170,50 L596,50 L596,237" fill="none" stroke="#22324a" stroke-width="2"/>
+        <path d="M400,152 L400,250 L456,250" fill="none" stroke="#22324a" stroke-width="2"/>
+        <path d="M484,250 L540,250" fill="none" stroke="#22324a" stroke-width="2"/>
+        <rect x="540" y="237" width="56" height="26" rx="4" fill="#fffdf6" stroke="#22324a" stroke-width="1.4"/>
+        <text x="568" y="254" text-anchor="middle" font-family="'Space Mono',monospace" font-size="10" fill="#22324a">BATT</text>
+        <circle cx="470" cy="250" r="14" fill="#fffdf6" stroke="#22324a" stroke-width="1.4"/>
+        <line x1="460" y1="240" x2="480" y2="260" stroke="#22324a" stroke-width="1.2"/>
+        <line x1="480" y1="240" x2="460" y2="260" stroke="#22324a" stroke-width="1.2"/>
+        <text x="470" y="285" text-anchor="middle" font-family="'Space Mono',monospace" font-size="10.5" fill="#22324a">lamp or buzzer</text>
+
+        <!-- armature (lever) : dashed = resting open, solid = pulled closed -->
+        <line x1="170" y1="100" x2="402" y2="96" stroke="#6a6151" stroke-width="3" stroke-dasharray="6 5" opacity=".55"/>
+        <line x1="170" y1="100" x2="400" y2="142" stroke="#221f1a" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="158,118 182,118 170,100" fill="#bcae8e" stroke="#6a6151" stroke-width="1"/>
+        <circle cx="400" cy="144" r="4.5" fill="#9a2d22"/>
+        <circle cx="400" cy="152" r="4.5" fill="#9a2d22"/>
+        <text x="285" y="76" text-anchor="middle" font-family="'Space Mono',monospace" font-size="11.5" font-weight="700" fill="#221f1a">armature &mdash; an iron lever</text>
+        <text x="452" y="128" text-anchor="start" font-family="'Space Mono',monospace" font-size="11" fill="#9a2d22">contacts</text>
+        <line x1="448" y1="132" x2="410" y2="146" stroke="#9a2d22" stroke-width=".8"/>
+
+        <!-- coil (electromagnet) -->
+        <rect x="252" y="158" width="36" height="66" rx="3" fill="#d3d1c7" stroke="#5f5e5a" stroke-width=".8"/>
+        <ellipse cx="270" cy="168" rx="24" ry="5.5" fill="none" stroke="#9a5b12" stroke-width="1.6"/>
+        <ellipse cx="270" cy="182" rx="24" ry="5.5" fill="none" stroke="#9a5b12" stroke-width="1.6"/>
+        <ellipse cx="270" cy="196" rx="24" ry="5.5" fill="none" stroke="#9a5b12" stroke-width="1.6"/>
+        <ellipse cx="270" cy="210" rx="24" ry="5.5" fill="none" stroke="#9a5b12" stroke-width="1.6"/>
+        <text x="205" y="305" text-anchor="start" font-family="'Space Mono',monospace" font-size="10.5" fill="#9a5b12">coil &mdash; an electromagnet</text>
+        <!-- magnetic pull arrow -->
+        <line x1="320" y1="116" x2="320" y2="148" stroke="#9a5b12" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <path d="M315 142 L320 150 L325 142" fill="none" stroke="#9a5b12" stroke-width="1.4"/>
+        <text x="332" y="132" text-anchor="start" font-family="'Space Mono',monospace" font-size="10.5" fill="#9a5b12">pull</text>
+
+        <!-- control (little) circuit — teal -->
+        <rect x="55" y="237" width="56" height="26" rx="4" fill="#fffdf6" stroke="#0f6e56" stroke-width="1.4"/>
+        <text x="83" y="254" text-anchor="middle" font-family="'Space Mono',monospace" font-size="10" fill="#0f6e56">batt</text>
+        <path d="M111,250 L260,250 L260,224" fill="none" stroke="#0f6e56" stroke-width="2"/>
+        <path d="M280,224 L280,278 L83,278 L83,263" fill="none" stroke="#0f6e56" stroke-width="2"/>
+
+        <!-- legend -->
+        <text x="40" y="305" text-anchor="start" font-family="'Space Mono',monospace" font-size="10.5" fill="#0f6e56">little circuit &mdash; the &ldquo;finger&rdquo;</text>
+        <text x="620" y="305" text-anchor="end" font-family="'Space Mono',monospace" font-size="10.5" fill="#22324a">big circuit &mdash; the thing being switched</text>
+      </svg>
+      <div class="figcap">A relay: current in the coil pulls the lever down, closing the contacts of a second circuit</div>
+    </div>
+    <p style="font-size:14.5px;color:var(--muted);">Why it matters: a switch that can flip <i>other switches</i> can remember, count, and decide. Theseus&rsquo;s whole &ldquo;brain&rdquo; is about a hundred of these &mdash; and the telephone network, the Bombe, and the first computers were built from the same brick.</p>
 
     <div class="cols">
       <div class="box"><h3>Equipment</h3>

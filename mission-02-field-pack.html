@@ -146,7 +146,52 @@
       <tr><td>The noise floor</td><td class="freq">a quiet gap</td><td>Steady hiss = pure noise</td></tr>
     </table>
 
+    <h3>What you&rsquo;re looking at</h3>
+    <div style="margin:14px 0 6px; padding:14px 10px 8px; background:#fffdf6; border:.5px solid var(--rule);">
+      <svg viewBox="0 0 660 285" role="img" aria-label="Annotated waterfall sketch: a bright vertical stripe labeled a station, a speckled dark background labeled the noise floor, and a side scale showing the gap between signal level and noise level labeled signal-to-noise ratio" style="display:block; width:100%; height:auto;">
+        <defs>
+          <pattern id="speck" width="34" height="26" patternUnits="userSpaceOnUse">
+            <rect x="3" y="4" width="2" height="2" fill="#f1e4c4" opacity=".30"/>
+            <rect x="14" y="12" width="2" height="2" fill="#f1e4c4" opacity=".18"/>
+            <rect x="24" y="6" width="2" height="2" fill="#f1e4c4" opacity=".24"/>
+            <rect x="8" y="20" width="2" height="2" fill="#f1e4c4" opacity=".22"/>
+            <rect x="28" y="19" width="2" height="2" fill="#f1e4c4" opacity=".32"/>
+            <rect x="19" y="1" width="2" height="2" fill="#f1e4c4" opacity=".15"/>
+          </pattern>
+        </defs>
+        <!-- station label above -->
+        <text x="205" y="16" text-anchor="middle" font-family="'Space Mono',monospace" font-size="11" fill="#9a5b12">a station &mdash; a bright stripe out of the fuzz</text>
+        <line x1="157" y1="22" x2="157" y2="34" stroke="#9a5b12" stroke-width=".9"/>
+        <!-- the waterfall -->
+        <rect x="40" y="30" width="390" height="220" rx="4" fill="#26221b"/>
+        <rect x="40" y="30" width="390" height="220" rx="4" fill="url(#speck)"/>
+        <rect x="150" y="30" width="13" height="220" fill="#f0c860" opacity=".95"/>
+        <rect x="155" y="30" width="4" height="220" fill="#fff3d0"/>
+        <rect x="350" y="30" width="9" height="220" fill="#f0c860" opacity=".38"/>
+        <text x="240" y="170" text-anchor="middle" font-family="'Space Mono',monospace" font-size="11" fill="#cbbf9e">the noise floor &mdash; speckled hiss,</text>
+        <text x="240" y="186" text-anchor="middle" font-family="'Space Mono',monospace" font-size="11" fill="#cbbf9e">it never stops</text>
+        <!-- axes -->
+        <text x="235" y="272" text-anchor="middle" font-family="'Space Mono',monospace" font-size="10.5" fill="#6a6151">frequency &rarr;</text>
+        <text x="25" y="140" text-anchor="middle" font-family="'Space Mono',monospace" font-size="10.5" fill="#6a6151" transform="rotate(-90 25 140)">time &darr;</text>
+        <!-- SNR scale -->
+        <line x1="490" y1="60" x2="490" y2="220" stroke="#bcae8e" stroke-width="1"/>
+        <line x1="470" y1="80" x2="510" y2="80" stroke="#9a5b12" stroke-width="2"/>
+        <text x="516" y="84" text-anchor="start" font-family="'Space Mono',monospace" font-size="10.5" fill="#9a5b12">the station&rsquo;s level</text>
+        <line x1="470" y1="190" x2="510" y2="190" stroke="#6a6151" stroke-width="2"/>
+        <text x="516" y="194" text-anchor="start" font-family="'Space Mono',monospace" font-size="10.5" fill="#6a6151">the noise level</text>
+        <line x1="490" y1="90" x2="490" y2="180" stroke="#9a2d22" stroke-width="1.4"/>
+        <path d="M485 96 L490 88 L495 96" fill="none" stroke="#9a2d22" stroke-width="1.4"/>
+        <path d="M485 174 L490 182 L495 174" fill="none" stroke="#9a2d22" stroke-width="1.4"/>
+        <text x="516" y="128" text-anchor="start" font-family="'Space Mono',monospace" font-size="11" font-weight="700" fill="#9a2d22">the gap = signal-to-</text>
+        <text x="516" y="143" text-anchor="start" font-family="'Space Mono',monospace" font-size="11" font-weight="700" fill="#9a2d22">noise ratio &mdash;</text>
+        <text x="516" y="158" text-anchor="start" font-family="'Space Mono',monospace" font-size="10.5" fill="#9a2d22">Shannon&rsquo;s whole subject</text>
+      </svg>
+      <div style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); text-align:center; margin-top:8px;">The waterfall, annotated &mdash; find all three on your own screen</div>
+    </div>
+
     <div class="shannon"><b>Shannon&rsquo;s idea, made visible.</b> On the waterfall, a real signal is a bright stripe standing <i>above</i> the fuzzy background. That background is <b>noise</b>, and the height of the stripe above it is the <b>signal-to-noise ratio</b>. Shannon proved this ratio sets the speed limit for how many bits a channel can carry &mdash; the cleaner the signal stands out, the more it can say. You&rsquo;ll put a real number on this in Mission 04.</div>
+
+    <div class="shannon" style="border-left-color:var(--amber);"><b style="color:var(--amber);">Case file: number stations.</b> Somewhere on shortwave right now, a lone voice is reading endless groups of numbers into the static. These are <b>number stations</b> &mdash; real broadcasts, running for decades, believed to carry one-time-pad messages to spies in the field (Cuba&rsquo;s &ldquo;HM01&rdquo; still transmits on a published schedule). Nobody has ever cracked one, and Mission 01 told you exactly why. Your V4 dongle tunes the HF shortwave bands where they live &mdash; look up a number-station schedule online and try to catch one yourself.</div>
 
     <div class="note"><b>Safety:</b> the SDR only receives &mdash; it never transmits, so it&rsquo;s perfectly legal before you&rsquo;re licensed. Treat the tiny antenna gently and keep the dongle away from anything hot; they warm up in use.</div>
   </div>
@@ -203,7 +248,7 @@
     <p>A dash lasts about as long as three dots. Leave one dot&rsquo;s worth of silence between beeps, three between letters, and seven between words. Tap it on your Mission&nbsp;02 buzzer, or just hum it.</p>
 
     <div class="examples">
-      <div><span class="lbl">Your callsign</span><br>
+      <div><span class="lbl">Your codename</span><br>
         <b>A</b> <span class="dot"></span><span class="dash"></span> &nbsp;
         <b>U</b> <span class="dot"></span><span class="dot"></span><span class="dash"></span> &nbsp;
         <b>G</b> <span class="dash"></span><span class="dash"></span><span class="dot"></span> &nbsp;
@@ -216,12 +261,14 @@
         <span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
     </div>
 
+    <div class="shannon" style="border-left-color:var(--amber);"><b style="color:var(--amber);">The code that carried history.</b> The first long-distance Morse message &mdash; <span class="mono">WHAT HATH GOD WROUGHT</span> &mdash; ran down a wire from Washington to Baltimore in 1844. In 1912, the Titanic&rsquo;s operators keyed distress calls into the Atlantic night, and the ships that heard those dots and dashes came running &mdash; about 700 people owe their lives to this code. And SOS doesn&rsquo;t stand for &ldquo;Save Our Souls&rdquo;: it was chosen purely because <span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;<span class="dash"></span><span class="dash"></span><span class="dash"></span>&nbsp;<span class="dot"></span><span class="dot"></span><span class="dot"></span> is unmistakable even through heavy noise. Rhythm beats meaning when the channel is bad &mdash; Shannon would approve.</div>
+
     <div class="note"><b>Spy challenge:</b> send your name to your Handler with no sound at all &mdash; blink a flashlight: quick blink = dot, long blink = dash. Same code, different signal. That&rsquo;s the whole secret of this summer in one sentence.</div>
   </div>
 
   <!-- PAGE 3 — RANGE LOG -->
   <div class="page">
-    <div class="topbar"><div>Brief 02 / Field Pack 3 of 3</div><div class="stamp">Data</div></div>
+    <div class="topbar"><div>Field Pack 3 of 3 &middot; For Missions 04&ndash;05</div><div class="stamp">Data</div></div>
     <div class="head"><div class="mno">02</div><div class="mname">The Field Log</div></div>
     <div class="codename">Field Pack &middot; Distance vs. Signal Strength</div>
     <div class="objective"><b>Objective</b>Collect real data with the radios you build in Mission 04, then graph it &mdash; your first original radio experiment.</div>

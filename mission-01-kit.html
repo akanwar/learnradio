@@ -97,12 +97,12 @@
     <div class="disc-card"><svg class="disc" id="outer" width="300" height="300" viewBox="0 0 300 300" aria-label="Outer cipher disc, plaintext ring A to Z"></svg><div class="lbl">Outer disc &middot; plaintext</div></div>
     <div class="disc-card"><svg class="disc" id="inner" width="232" height="232" viewBox="0 0 232 232" aria-label="Inner cipher disc, ciphertext ring A to Z"></svg><div class="lbl">Inner disc &middot; ciphertext</div></div>
   </div>
-  <div class="note"><b>How to use it:</b> Pick a secret &ldquo;shift&rdquo; number, say 3. Turn the inner disc so its <b>A</b> sits under the outer <b>D</b> (that&rsquo;s 3 letters over). Now every outer letter points to its secret version on the inner ring. To read a coded message, line the discs up the same way and go backwards.</div>
+  <div class="note"><b>How to use it:</b> Pick a secret &ldquo;shift&rdquo; number, say 3. Turn the inner disc so its <b>D</b> sits under the outer <b>A</b> (D is 3 letters past A). <b>Quick check:</b> outer A should now point to inner D. To <b>encode</b>, find each real letter on the <i>outer</i> ring and write down the inner letter under it (A&rarr;D, B&rarr;E&hellip;). To <b>decode</b>, go the other way: find each cipher letter on the <i>inner</i> ring and read off the real letter on the outer ring above it.</div>
 
   <h2><span class="part">Part B</span> &nbsp;The codebreaker&rsquo;s weapon</h2>
   <p>How did Bletchley Park break codes without knowing the shift? <b>Frequency analysis.</b> In English, some letters show up far more than others. Count the letters in a secret message, and the most common one is probably a disguised <b>E</b>. That single clue can unlock the whole shift.</p>
   <table class="freq">
-    <tr class="hdr"><td>E</td><td>T</td><td>A</td><td>O</td><td>I</td><td>N</td><td>S</td><td>R</td><td>H</td><td>L</td></tr>
+    <tr class="hdr"><td>E</td><td>T</td><td>A</td><td>O</td><td>I</td><td>N</td><td>S</td><td>H</td><td>R</td><td>L</td></tr>
     <tr><td>13%</td><td>9%</td><td>8%</td><td>8%</td><td>7%</td><td>7%</td><td>6%</td><td>6%</td><td>6%</td><td>4%</td></tr>
   </table>
   <p style="font-size:14.5px; color:var(--muted)">Tally the letters of an intercept here &mdash; one mark per appearance &mdash; then find your tallest column:</p>
@@ -118,7 +118,15 @@
     &nbsp; <span class="blank">&nbsp;</span><span class="blank">&nbsp;</span><span class="blank">&nbsp;</span><span class="blank">&nbsp;</span>
   </p>
   <details class="answer"><summary>Stuck? Reveal the shift (for the Handler)</summary>
-    <p>L &rarr; E is a shift of 7. Decode every letter by moving 7 places back (D&rarr;W, L&rarr;E, S&rarr;L &hellip;). The message begins &ldquo;WELCOME AGENT&hellip;&rdquo; and tells you your real summer mission.</p>
+    <p>L &rarr; E is a shift of 7. On the wheel: turn the inner disc so its <b>H</b> sits under the outer <b>A</b> (H is 7 past A), then find each cipher letter on the <i>inner</i> ring and read the real letter off the outer ring (inner D&rarr;outer W, inner L&rarr;outer E, inner S&rarr;outer L &hellip;). The message begins &ldquo;WELCOME AGENT&hellip;&rdquo; and tells you your real summer mission.</p>
+  </details>
+
+  <h2><span class="part">Part D</span> &nbsp;Intercept #2 &mdash; the E-trick betrays you</h2>
+  <p>A second message, same enemy, new shift. You know the drill: tally the letters, find the most common one, assume it hides an <b>E</b>&hellip; except this time that assumption leads you straight into garbage. The enemy got lucky &mdash; this message barely uses E at all. Now what?</p>
+  <div class="intercept">DBECD DRO CDKDSM<br>KD XSQRD</div>
+  <div class="note"><b>Hint:</b> The frequency table above has more than one row, Agent. When the E-guess decodes to nonsense, try the <i>next</i> most common letters in English &mdash; T, then A &mdash; and test each guess on a single word before decoding the whole thing.</div>
+  <details class="answer"><summary>Stuck? Reveal the shift (for the Handler)</summary>
+    <p>The most common cipher letter is <b>D</b> (7 of the 21 letters) &mdash; but here D hides a <b>T</b>, not an E. T &rarr; D is a shift of 10: set inner <b>K</b> under outer <b>A</b>, then read inner&rarr;outer as usual. The lesson to draw out: frequency analysis gives you a <i>ranked list of guesses</i>, not a guarantee &mdash; real codebreakers test E, then T, then A until words appear.</p>
   </details>
 
   <div class="note shannon"><b>Shannon&rsquo;s twist:</b> Your Caesar cipher can be broken because the same letter always hides the same way &mdash; frequency analysis sees right through it. Claude Shannon proved there is one code that <i>can&rsquo;t</i> be broken: a <b>one-time pad</b>, where the shift changes for every single letter using a random key as long as the message. Try it next &mdash; and notice the catch: you and your partner both need the exact same secret key, which is the hardest part of every secret in history.</div>

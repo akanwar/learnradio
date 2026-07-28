@@ -5,7 +5,13 @@
    Flash this SAME sketch onto BOTH boards. Each board listens all the time.
    Type a message in the Arduino Serial Monitor and press Enter to send it to
    the other board. Incoming messages appear on the little OLED screen along
-   with how strong the signal was (RSSI) and how clean it was (SNR).
+   with how strong the signal was (RSSI) and how clean it was (SNR). Packets
+   that arrive damaged by noise are shown too, as "GARBLED (noise won)" — a
+   corrupted packet is Shannon's noise floor made visible.
+
+   Heltec V3 note: this board routes its TX/RX antenna switch through the
+   radio chip's DIO2 pin, so the sketch calls setDio2AsRfSwitch(true) after
+   begin(). Without that line the radio reports ready but nothing gets through.
 
    ---------------------------------------------------------------------------
    ONE-TIME SETUP IN THE ARDUINO IDE
@@ -104,6 +110,10 @@ void setup() {
                           TX_POWER, 8, 1.8, false);
 
   if (state == RADIOLIB_ERR_NONE) {
+    // On the Heltec V3 the SX1262's DIO2 pin drives the board's TX/RX
+    // antenna switch. RadioLib doesn't flip that switch by default —
+    // without this line the radio says "ready" but never communicates.
+    radio.setDio2AsRfSwitch(true);
     Serial.println("Radio ready.");
   } else {
     Serial.print("Radio failed, code ");
@@ -144,6 +154,15 @@ void loop() {
            "RSSI " + String(rssi, 0) + " dBm",
            "SNR  " + String(snr, 1) + " dB",
            "(write these down!)");
+    } else if (state == RADIOLIB_ERR_CRC_MISMATCH) {
+      // A packet arrived, but its checksum doesn't match: the noise chewed it
+      // up on the way. Showing it (instead of hiding it) makes Shannon's noise
+      // visible — this is what losing to the noise floor looks like.
+      Serial.println("--- garbled packet (CRC error): the noise won this round ---");
+      show("GARBLED (noise won)",
+           "A packet arrived but",
+           "noise corrupted it.",
+           "Move closer / raise SF");
     }
     // go back to listening for the next one
     radio.startReceive();
